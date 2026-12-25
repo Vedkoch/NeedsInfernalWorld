@@ -1,0 +1,30 @@
+# Custom structures (procedural, placed during chunk population, never outside their own chunk).
+# spacing/separation work like vanilla structure sets, in chunks.  type: SPIRE | FORGE | SHRINE
+structures:
+  obsidian_spire:
+    type: SPIRE
+    enabled: true
+    spacing: 14
+    separation: 6
+    chance: 0.8
+    salt: 1001
+    max-slope: 6
+    loot: spire_cache
+  ruined_forge:
+    type: FORGE
+    enabled: true
+    spacing: 18
+    separation: 8
+    chance: 0.7
+    salt: 1002
+    max-slope: 4
+    loot: forge_chest
+  lava_shrine:
+    type: SHRINE
+    enabled: true
+    spacing: 28
+    separation: 12
+    chance: 0.6
+    salt: 1003
+    max-slope: 4
+    loot: shrine_chest

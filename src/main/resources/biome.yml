@@ -1,0 +1,99 @@
+# Biome settings
+
+biome:
+  # Key of the REGISTERED custom biome (defined by the generated datapack). Needs a server restart to change.
+  key: "infernalworlds:volcanic_wasteland"
+  # If the server does not accept/resolve the custom biome, generator worlds fall back to this vanilla biome
+  # and are reported as FALLBACK in /infernal status. They are never reported as registered biomes.
+  fallback-vanilla-biome: "basalt_deltas"
+
+datapack:
+  enabled: true
+  id: "volcanic"
+  # Data pack format range for the generated pack.mcmeta (Minecraft 26.x uses decimal min_format/max_format).
+  min-format: "101.1"
+  max-format: "999.0"
+  # The biome JSON is copied to plugins/NeedsInfernalWorld/datapack/... once and is then yours to edit.
+  # Set true to overwrite it with the bundled template on every start.
+  regenerate-biome-json: false
+
+# Custom mob spawning. Natural hostile spawns inside volcanic areas can be replaced by the mobs below.
+mob-spawning:
+  enabled: true
+  replace-chance: 0.40
+  max-custom-per-chunk: 5
+  reasons: [NATURAL]
+  replaceable-types: [ZOMBIE, SKELETON, CREEPER, SPIDER, ENDERMAN, WITCH, HUSK, DROWNED, STRAY]
+  mobs:
+    ash_husk:
+      type: HUSK
+      weight: 40
+      name: "<gray>Ash Husk"
+      health: 30
+      speed-multiplier: 1.0
+      fire-immune: true
+      drops: ash_husk_drops
+      equipment: { helmet: IRON_HELMET }
+    cinder_wraith:
+      type: BLAZE
+      weight: 18
+      name: "<gold>Cinder Wraith"
+      health: 24
+      fire-immune: true
+      drops: wraith_drops
+    magma_crawler:
+      type: MAGMA_CUBE
+      weight: 22
+      name: "<red>Magma Crawler"
+      size: 3
+      fire-immune: true
+      drops: crawler_drops
+    obsidian_sentinel:
+      type: WITHER_SKELETON
+      weight: 8
+      name: "<dark_purple>Obsidian Sentinel"
+      health: 46
+      speed-multiplier: 0.9
+      fire-immune: true
+      drops: sentinel_drops
+      equipment: { mainhand: STONE_SWORD, chest: CHAINMAIL_CHESTPLATE }
+
+# Custom vegetation. Shapes: SINGLE, COLUMN, SNAG, MOUND. 'data' is a vanilla block-data string.
+vegetation:
+  charred_snag:
+    enabled: true
+    shape: SNAG
+    data: "minecraft:stripped_dark_oak_wood"
+    top: "minecraft:blackstone_wall"
+    height: { min: 3, max: 7 }
+    attempts: 3
+    chance: 0.55
+  cinder_thorn:
+    enabled: true
+    shape: SINGLE
+    data: "minecraft:pointed_dripstone[thickness=tip,vertical_direction=up]"
+    attempts: 6
+    chance: 0.5
+  bone_spire:
+    enabled: true
+    shape: COLUMN
+    data: "minecraft:bone_block"
+    top: "minecraft:bone_block"
+    height: { min: 2, max: 4 }
+    attempts: 2
+    chance: 0.25
+  obsidian_shard:
+    enabled: true
+    shape: COLUMN
+    data: "minecraft:obsidian"
+    top: "minecraft:crying_obsidian"
+    height: { min: 1, max: 3 }
+    attempts: 2
+    chance: 0.3
+  ash_mound:
+    enabled: true
+    shape: MOUND
+    data: "minecraft:gray_concrete_powder"
+    height: { min: 1, max: 2 }
+    attempts: 3
+    chance: 0.4

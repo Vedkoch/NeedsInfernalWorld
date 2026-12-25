@@ -1,0 +1,163 @@
+# Resources: ores, rare discoveries, unique loot tables
+
+default-replace: [STONE, DEEPSLATE, BASALT, BLACKSTONE, TUFF, ANDESITE, DIORITE, GRANITE, SMOOTH_BASALT]
+
+ores:
+  ember_gold:
+    enabled: true
+    material: NETHER_GOLD_ORE
+    min-y: -50
+    max-y: 70
+    attempts: 6
+    chance: 0.9
+    size: 8
+  cinder_quartz:
+    enabled: true
+    material: NETHER_QUARTZ_ORE
+    min-y: -40
+    max-y: 60
+    attempts: 5
+    chance: 0.8
+    size: 9
+  obsidian_pockets:
+    enabled: true
+    material: OBSIDIAN
+    min-y: -50
+    max-y: 20
+    attempts: 3
+    chance: 0.6
+    size: 6
+  magma_deposit:
+    enabled: true
+    material: MAGMA_BLOCK
+    min-y: -50
+    max-y: 50
+    attempts: 3
+    chance: 0.7
+    size: 7
+  hellforged_debris:            # rare
+    enabled: true
+    material: ANCIENT_DEBRIS
+    min-y: -60
+    max-y: -10
+    attempts: 1
+    chance: 0.12
+    size: 3
+  diamond_embers:               # very rare
+    enabled: true
+    material: DEEPSLATE_DIAMOND_ORE
+    min-y: -60
+    max-y: -20
+    attempts: 1
+    chance: 0.10
+    size: 4
+
+# Rare discoveries: chance to find a unique item when breaking volcanic blocks inside a volcanic area.
+discoveries:
+  volcanic_core:
+    blocks: [MAGMA_BLOCK, NETHER_GOLD_ORE, NETHER_QUARTZ_ORE]
+    chance: 0.03
+    fortune-bonus: 0.35          # chance multiplier = 1 + fortune * this
+    min-y: -64
+    max-y: 320
+    loot: volcanic_finds
+  obsidian_shard:
+    blocks: [OBSIDIAN, CRYING_OBSIDIAN, BLACKSTONE, BASALT]
+    chance: 0.004
+    fortune-bonus: 0.25
+    min-y: -64
+    max-y: 320
+    loot: volcanic_finds
+
+loot-tables:
+  volcanic_finds:
+    rolls: { min: 1, max: 1 }
+    entries:
+      ember_heart:
+        material: FIRE_CHARGE
+        weight: 30
+        name: "<gradient:#ff7b00:#ff2a00>Ember Heart"
+        lore: ["<gray>A fragment of the mountain's fire."]
+        unique-id: ember_heart
+      cinder_crystal:
+        material: AMETHYST_SHARD
+        weight: 20
+        name: "<light_purple>Cinder Crystal"
+        lore: ["<gray>Warm to the touch."]
+        unique-id: cinder_crystal
+      molten_scrap:
+        material: NETHERITE_SCRAP
+        weight: 4
+        min: 1
+        max: 1
+        unique-id: molten_scrap
+  ash_husk_drops:
+    rolls: { min: 0, max: 2 }
+    entries:
+      ash_pile: { material: GUNPOWDER, weight: 20, min: 1, max: 3, name: "<gray>Volcanic Ash", unique-id: volcanic_ash }
+      husk_bone: { material: BONE, weight: 10, min: 1, max: 2 }
+  wraith_drops:
+    rolls: { min: 0, max: 1 }
+    entries:
+      wraith_rod: { material: BLAZE_ROD, weight: 15, min: 1, max: 1 }
+      cinder_dust: { material: GLOWSTONE_DUST, weight: 15, min: 1, max: 3, name: "<gold>Cinder Dust", unique-id: cinder_dust }
+  crawler_drops:
+    rolls: { min: 0, max: 1 }
+    entries:
+      cream: { material: MAGMA_CREAM, weight: 25, min: 1, max: 2 }
+  sentinel_drops:
+    rolls: { min: 1, max: 2 }
+    entries:
+      shard: { material: OBSIDIAN, weight: 20, min: 1, max: 3 }
+      coal: { material: COAL, weight: 20, min: 2, max: 5 }
+      blade:
+        material: STONE_SWORD
+        weight: 3
+        name: "<dark_purple>Sentinel's Edge"
+        lore: ["<gray>Forged in the caldera."]
+        enchants: { fire_aspect: 1, sharpness: 2 }
+        unique-id: sentinel_edge
+  spire_cache:
+    rolls: { min: 2, max: 4 }
+    entries:
+      obsidian: { material: OBSIDIAN, weight: 20, min: 2, max: 6 }
+      gold: { material: GOLD_INGOT, weight: 14, min: 2, max: 6 }
+      quartz: { material: QUARTZ, weight: 14, min: 3, max: 8 }
+      rune:
+        material: ECHO_SHARD
+        weight: 3
+        name: "<dark_red>Spire Rune"
+        lore: ["<gray>Hums near molten rock."]
+        unique-id: spire_rune
+  forge_chest:
+    rolls: { min: 3, max: 5 }
+    entries:
+      iron: { material: IRON_INGOT, weight: 20, min: 3, max: 8 }
+      coal: { material: COAL, weight: 20, min: 4, max: 10 }
+      gold: { material: GOLD_INGOT, weight: 10, min: 2, max: 5 }
+      scrap: { material: NETHERITE_SCRAP, weight: 3, min: 1, max: 2 }
+      tongs:
+        material: IRON_PICKAXE
+        weight: 4
+        name: "<gold>Forgemaster's Pick"
+        lore: ["<gray>Still warm."]
+        enchants: { efficiency: 3, unbreaking: 2 }
+        unique-id: forgemaster_pick
+  shrine_chest:
+    rolls: { min: 3, max: 5 }
+    entries:
+      gold_block: { material: GOLD_BLOCK, weight: 8, min: 1, max: 2 }
+      debris: { material: ANCIENT_DEBRIS, weight: 5, min: 1, max: 2 }
+      diamond: { material: DIAMOND, weight: 10, min: 1, max: 3 }
+      totem:
+        material: TOTEM_OF_UNDYING
+        weight: 2
+        name: "<red>Shrine Totem"
+        unique-id: shrine_totem
+      boots:
+        material: NETHERITE_BOOTS
+        weight: 2
+        name: "<gradient:#ff2a00:#ffb300>Magmawalkers"
+        lore: ["<gray>Treat lava as a suggestion."]
+        enchants: { fire_protection: 4, protection: 3, unbreaking: 3 }
+        unique-id: magmawalkers

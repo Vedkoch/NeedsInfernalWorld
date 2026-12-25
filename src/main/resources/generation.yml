@@ -1,0 +1,94 @@
+# Generation settings (custom generator worlds AND simulated overlay on existing worlds)
+
+terrain:
+  base-height: 72
+  hill-amplitude: 14
+  hill-scale: 180
+  detail-amplitude: 3
+  detail-scale: 26
+  lava-sea-level: 62          # lowlands below this are flooded with lava
+
+volcanoes:
+  enabled: true
+  cell-size: 320              # one potential volcano per cell
+  chance: 0.65
+  radius: { min: 70, max: 130 }
+  height: { min: 50, max: 110 }
+  crater-radius-fraction: 0.16
+  crater-depth: 14
+  crater-lava-offset: 0.45    # lava surface = rim - depth * this
+
+surface:
+  # weighted palette picked by a noise field (patches). Add/remove freely.
+  palette:
+    BLACKSTONE: 5
+    BASALT: 4
+    SMOOTH_BASALT: 2
+    TUFF: 2
+    GRAY_CONCRETE_POWDER: 2
+    COARSE_DIRT: 1
+  patch-scale: 12
+  subsurface: BASALT
+  subsurface-depth: 3
+  stone: BLACKSTONE
+  stone-alt: BASALT
+  deep: DEEPSLATE
+  deep-below-y: 0
+
+caves:
+  enabled: true
+  min-y: -40
+  surface-buffer: 8           # never carve closer than this to the surface
+  lava-level: -20             # carved cave air below this Y becomes lava
+  tunnels: { scale-xz: 40, scale-y: 24, threshold: 0.075 }
+  caverns: { scale: 70, threshold: 0.55, max-y: 30 }
+
+# Magma chambers: ellipsoid caverns with lava floors (work in generator worlds AND overlay worlds)
+magma-chambers:
+  enabled: true
+  attempts-per-chunk: 1
+  chance: 0.30
+  radius: { min: 3, max: 4 }
+  y: { min: -30, max: 40 }
+  replace: [STONE, DEEPSLATE, BASALT, BLACKSTONE, TUFF, ANDESITE, DIORITE, GRANITE, SMOOTH_BASALT]
+
+lava-pools:
+  enabled: true
+  attempts-per-chunk: 1
+  chance: 0.35
+  radius: { min: 2, max: 4 }
+  max-slope: 4
+
+# Simulated volcanic regions on EXISTING worlds (config.yml -> worlds.overlay-worlds).
+# Only newly generated chunks are changed. Nothing here registers a biome.
+overlay:
+  region-size: 900            # noise feature size in blocks
+  threshold: 0.15             # noise above this = volcanic region (higher = rarer)
+  spawn-protection-radius: 160
+  replace-surface: true
+  clear-vegetation: true
+  max-chunks-per-tick: 2
+  # Only apply hazards/effects in chunks that were actually transformed
+  effects-only-in-transformed-chunks: true
+  replaceable-surface:
+    - GRASS_BLOCK
+    - DIRT
+    - COARSE_DIRT
+    - ROOTED_DIRT
+    - PODZOL
+    - MYCELIUM
+    - MUD
+    - CLAY
+    - GRAVEL
+    - SAND
+    - RED_SAND
+    - SANDSTONE
+    - RED_SANDSTONE
+    - STONE
+    - ANDESITE
+    - DIORITE
+    - GRANITE
+    - SNOW_BLOCK
+    - MOSS_BLOCK
+    - TERRACOTTA
+    - DIRT_PATH

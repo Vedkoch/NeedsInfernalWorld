@@ -1,0 +1,8 @@
+name: NeedsInfernalWorld
+version: '${version}'
+main: io.infernalworlds.InfernalWorldsPlugin
+bootstrapper: io.infernalworlds.InfernalBootstrap
+api-version: '26.1'
+description: "Need's Infernal World - volcanic wasteland biome experience (registered datapack biome + simulated regions)."
+authors: [Need]
+load: STARTUP

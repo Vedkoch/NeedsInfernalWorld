@@ -1,0 +1,16 @@
+# Need's Infernal World - master settings & world restrictions
+# Other settings live in: biome.yml, generation.yml, structures.yml, resources.yml, effects.yml, messages.yml
+
+worlds:
+  # WHITELIST: features only run in listed worlds.  BLACKLIST: features run everywhere except listed worlds.
+  mode: BLACKLIST
+  list:
+    - world_the_end
+  # Environments where Need's Infernal World features may run (NORMAL, NETHER, THE_END)
+  allowed-environments:
+    - NORMAL
+  # EXISTING worlds that get *simulated* volcanic regions on newly generated chunks.
+  # These are NOT registered biomes - see README. Empty = overlay disabled everywhere.
+  overlay-worlds: []
+
+debug: false
